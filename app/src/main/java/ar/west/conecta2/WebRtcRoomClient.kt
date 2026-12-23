@@ -81,7 +81,7 @@ class WebRtcRoomClient(
                 peer.pc.setRemoteDescription(SdpObserverAdapter(onSet = {
                     peer.remoteDescriptionSet = true
                     flushIce(peer)
-                    peer.pc.createAnswer(object : SdpObserverAdapter(onCreate = { answer ->
+                    peer.pc.createAnswer(SdpObserverAdapter(onCreate = { answer ->
                         peer.pc.setLocalDescription(SdpObserverAdapter(onSet = { send(JSONObject().put("type", "answer").put("to", remote).put("sdp", answer.description)) }), answer)
                     }), MediaConstraints())
                 }), sdp)
@@ -139,7 +139,7 @@ class WebRtcRoomClient(
         val peer = Peer(pc)
         peers[remote] = peer
         if (makeOffer) {
-            pc.createOffer(object : SdpObserverAdapter(onCreate = { offer ->
+            pc.createOffer(SdpObserverAdapter(onCreate = { offer ->
                 pc.setLocalDescription(SdpObserverAdapter(onSet = { send(JSONObject().put("type", "offer").put("to", remote).put("sdp", offer.description)) }), offer)
             }), MediaConstraints())
         }
