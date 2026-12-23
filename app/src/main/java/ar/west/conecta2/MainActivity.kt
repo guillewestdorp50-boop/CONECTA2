@@ -12,8 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
-    // Replace with the deployed Worker URL before producing a public test APK.
-    private val signalingEndpoint = "wss://REEMPLAZAR-AL-DESPLEGAR/room"
+    private val signalingEndpoint = "wss://conecta2-signaling.onrender.com/room"
     private lateinit var room: EditText
     private lateinit var status: TextView
     private lateinit var join: Button
@@ -63,7 +62,6 @@ class MainActivity : AppCompatActivity() {
     private fun joinRoom() {
         val code = room.text.toString().trim().uppercase()
         if (!code.matches(Regex("[A-Z0-9]{5,12}"))) { status.text = "El código debe tener entre 5 y 12 letras o números."; return }
-        if (signalingEndpoint.contains("REEMPLAZAR-AL-DESPLEGAR")) { status.text = "La app está lista, pero falta publicar el servidor de salas y configurar su dirección."; return }
         val service = Intent(this, VoiceService::class.java)
         ContextCompat.startForegroundService(this, service)
         client?.disconnect()
