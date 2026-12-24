@@ -3,10 +3,12 @@ name: Android build
 on:
   push:
     branches:
+      - main
       - visual-0.2.0
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
